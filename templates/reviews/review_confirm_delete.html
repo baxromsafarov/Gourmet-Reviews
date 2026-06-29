@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Delete review" %}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-6">
+    <div class="card shadow-sm border-danger">
+      <div class="card-body text-center">
+        <i class="bi bi-exclamation-triangle text-danger display-4"></i>
+        <h1 class="h4 mt-3">{% trans "Delete this review?" %}</h1>
+        <p class="text-muted">{{ review.restaurant.name }} — {{ review.rating }}★</p>
+        <form method="post" class="d-inline">
+          {% csrf_token %}
+          <a href="{{ review.restaurant.get_absolute_url }}" class="btn btn-outline-secondary">{% trans "Cancel" %}</a>
+          <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> {% trans "Delete" %}</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

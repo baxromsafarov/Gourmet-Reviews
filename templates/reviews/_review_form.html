@@ -1,0 +1,74 @@
+{% load i18n %}
+{% comment %}
+Shared review form. Context: form, restaurant, review (the instance being
+edited, or None for a brand-new review), review_photo_error, max_review_photos.
+{% endcomment %}
+{% with slot=review.pk|default:"new" %}
+<form method="post" enctype="multipart/form-data"
+      action="{% if review %}{% url 'review_edit' review.pk %}{% else %}{% url 'review_save' restaurant.pk %}{% endif %}">
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert alert-danger py-2">{{ form.non_field_errors }}</div>{% endif %}
+  {% if review_photo_error %}<div class="alert alert-danger py-2">{{ review_photo_error }}</div>{% endif %}
+
+  {# Star rating #}
+  <div class="mb-3">
+    <label class="form-label fw-semibold d-block mb-1">{{ form.rating.label }}</label>
+    <div class="star-input">
+      {% for radio in form.rating %}
+        {{ radio.tag }}
+        <label for="{{ radio.id_for_label }}" title="{{ radio.choice_label }} ★"><i class="bi bi-star-fill"></i></label>
+      {% endfor %}
+    </div>
+    {% for error in form.rating.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+  </div>
+
+  <div class="mb-3">
+    <label for="{{ form.title.id_for_label }}" class="form-label fw-semibold">{{ form.title.label }}</label>
+    {{ form.title }}
+    {% for error in form.title.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+  </div>
+
+  <div class="mb-3">
+    <label for="{{ form.comment.id_for_label }}" class="form-label fw-semibold">
+      {{ form.comment.label }}{% if form.comment.field.required %} <span class="text-danger">*</span>{% endif %}
+    </label>
+    {{ form.comment }}
+    {% for error in form.comment.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+  </div>
+
+  {# Existing photos with a remove toggle (only when editing) #}
+  {% if review and review.images.all %}
+    <div class="mb-2">
+      <label class="form-label fw-semibold d-block">{% trans "Current photos" %}</label>
+      <div class="d-flex flex-wrap gap-2">
+        {% for ph in review.images.all %}
+          <label class="review-edit-thumb">
+            <img src="{{ ph.image.url }}" alt="">
+            <input type="checkbox" name="remove_image" value="{{ ph.pk }}">
+            <span class="review-edit-remove"><i class="bi bi-trash"></i></span>
+          </label>
+        {% endfor %}
+      </div>
+      <div class="form-text">{% trans "Tick a photo to remove it." %}</div>
+    </div>
+  {% endif %}
+
+  {# Add photos (multiple) #}
+  <div class="mb-3">
+    <label class="form-label fw-semibold d-block">
+      {% trans "Photos" %} <span class="text-muted small">({% blocktrans %}up to {{ max_review_photos }}{% endblocktrans %})</span>
+    </label>
+    <label class="photo-drop" for="reviewImages_{{ slot }}">
+      <i class="bi bi-camera"></i> <span>{% trans "Click to add photos" %}</span>
+    </label>
+    <input type="file" name="review_images" id="reviewImages_{{ slot }}"
+           class="d-none js-review-images" accept="image/*" multiple>
+    <div class="review-new-preview d-flex flex-wrap gap-2 mt-2"></div>
+  </div>
+
+  <div class="d-flex justify-content-end gap-2">
+    <button type="button" class="btn btn-outline-secondary js-cancel-review">{% trans "Cancel" %}</button>
+    <button type="submit" class="btn btn-brand"><i class="bi bi-check-lg"></i> {% trans "Submit review" %}</button>
+  </div>
+</form>
+{% endwith %}

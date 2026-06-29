@@ -1,0 +1,504 @@
+/* Gourmet Reviews — custom styling (spec #9: attractive, easy-to-use design) */
+
+:root {
+  --brand: #e8590c;
+  --brand-dark: #c2410c;
+  --brand-light: #fff4ed;
+}
+
+body {
+  font-family: "Hiragino Sans", "Noto Sans JP", "Segoe UI", system-ui, sans-serif;
+}
+
+.app-navbar {
+  background: linear-gradient(90deg, var(--brand-dark), var(--brand));
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+  /* Keep the navbar (and its open dropdowns, e.g. the language switcher) above
+     the sticky map card, which also gets a sticky z-index of 1020. */
+  z-index: 1030;
+}
+
+/* Dark / light mode toggle button in the navbar */
+.theme-toggle {
+  background: none;
+  border: 0;
+  color: rgba(255, 255, 255, .85);
+  cursor: pointer;
+}
+.theme-toggle:hover { color: #fff; }
+
+.app-footer {
+  background: #1f2937;
+}
+
+/* Restaurant cards */
+.restaurant-card {
+  transition: transform .15s ease, box-shadow .15s ease;
+  border: none;
+  overflow: hidden;
+}
+.restaurant-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 .75rem 1.5rem rgba(0, 0, 0, .12);
+}
+.card-img-wrap {
+  height: 180px;
+  overflow: hidden;
+  background: var(--brand-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.card-img-placeholder {
+  font-size: 3.5rem;
+  color: var(--brand);
+  opacity: .5;
+}
+
+/* Star ratings */
+.stars { color: #f59e0b; letter-spacing: 1px; }
+.stars .bi-star { color: #d1d5db; }
+
+.rating-badge {
+  background: var(--brand);
+  color: #fff;
+  font-weight: 700;
+  border-radius: .5rem;
+  padding: .15rem .5rem;
+}
+
+.category-pill {
+  border-radius: 999px;
+}
+
+.hero {
+  background: linear-gradient(120deg, var(--brand), #f59e0b);
+  color: #fff;
+  border-radius: 1rem;
+  padding: 2.5rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.btn-brand {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+.btn-brand:hover { background: var(--brand-dark); border-color: var(--brand-dark); color: #fff; }
+
+#map, #picker-map {
+  height: 320px;
+  border-radius: .75rem;
+  z-index: 0;
+}
+
+.gallery-thumb {
+  height: 120px;
+  width: 100%;
+  object-fit: cover;
+  border-radius: .5rem;
+}
+
+.review-card { border-left: 4px solid var(--brand); }
+
+.text-brand { color: var(--brand) !important; }
+
+/* ---- Inline review form ---------------------------------------------- */
+.review-form-card { border-top: 3px solid var(--brand); }
+
+/* Interactive star rating input (radios styled as stars) */
+.star-input {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  gap: .2rem;
+  font-size: 1.7rem;
+  line-height: 1;
+}
+.star-input input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.star-input label {
+  color: #d1d5db;
+  cursor: pointer;
+  transition: color .12s ease, transform .08s ease;
+}
+.star-input label:hover,
+.star-input label:hover ~ label,
+.star-input input:checked ~ label { color: #f59e0b; }
+.star-input label:hover { transform: scale(1.12); }
+.star-input input:focus-visible ~ label { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* Photo upload "drop zone" button */
+.photo-drop {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .6rem 1rem;
+  border: 1.5px dashed var(--brand);
+  border-radius: .6rem;
+  color: var(--brand);
+  background: var(--brand-light);
+  cursor: pointer;
+  font-weight: 600;
+  transition: background .15s ease, border-color .15s ease;
+}
+.photo-drop:hover { background: #ffe8d6; }
+
+/* Preview in the form: keep a fixed, sane height so big uploads can't blow up
+   the layout. width:auto preserves the aspect ratio. */
+.review-photo-preview,
+.review-photo-current {
+  display: block;
+  height: 150px;
+  width: auto;
+  max-width: 100%;
+  border-radius: .6rem;
+  margin-top: .6rem;
+  object-fit: cover;
+  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .12);
+}
+
+/* Photos shown on a posted review: small, uniform, tidy thumbnails (any size
+   upload is clamped, so it never breaks the card). Click opens the lightbox. */
+.review-photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.review-photo {
+  height: 110px;
+  width: 110px;
+  object-fit: cover;
+  border-radius: .5rem;
+  border: 1px solid var(--bs-border-color, #dee2e6);
+  cursor: pointer;
+  transition: transform .15s ease;
+}
+.review-photo:hover { transform: scale(1.04); }
+
+/* The sticky map card must NOT sit above page content. Bootstrap's
+   .sticky-lg-top gives it z-index 1020; bring it back down so it only stays
+   above the page while scrolling, never covering reviews/photos. */
+.detail-map-card { z-index: 1; }
+
+/* ---- Lightbox (fullscreen photo viewer) ------------------------------ */
+.js-lightbox { cursor: pointer; }
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+.lightbox[hidden] { display: none; }
+.lightbox-img {
+  max-width: 90vw;
+  max-height: 86vh;
+  object-fit: contain;
+  border-radius: .4rem;
+  box-shadow: 0 0 40px rgba(0, 0, 0, .6);
+}
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .14);
+  color: #fff;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .15s ease;
+}
+.lightbox-close:hover,
+.lightbox-prev:hover,
+.lightbox-next:hover { background: rgba(255, 255, 255, .3); }
+.lightbox-close { top: 18px; right: 18px; font-size: 2rem; }
+.lightbox-prev { left: 18px; top: 50%; transform: translateY(-50%); }
+.lightbox-next { right: 18px; top: 50%; transform: translateY(-50%); }
+.lightbox-counter {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, .85);
+  font-size: .9rem;
+  letter-spacing: .5px;
+}
+
+/* ---- Restaurant photo carousel (header) ------------------------------ */
+.photo-carousel {
+  border-top-left-radius: var(--bs-card-inner-border-radius, .5rem);
+  border-top-right-radius: var(--bs-card-inner-border-radius, .5rem);
+  overflow: hidden;
+}
+.carousel-img-wrap {
+  height: 340px;
+  background: var(--brand-light);
+}
+.carousel-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+}
+/* Make Bootstrap's white controls/indicators readable over any photo. */
+.photo-carousel .carousel-control-prev-icon,
+.photo-carousel .carousel-control-next-icon {
+  background-color: rgba(0, 0, 0, .4);
+  border-radius: 50%;
+  padding: 1.1rem;
+  background-size: 50%;
+}
+.photo-carousel .carousel-indicators [data-bs-target] {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 0;
+}
+[data-bs-theme="dark"] .carousel-img-wrap { background: #1a1f25; }
+
+/* ---- Restaurant form: drag-and-drop photo uploader ------------------- */
+.photo-dropzone {
+  border: 2px dashed var(--brand);
+  border-radius: .85rem;
+  background: var(--brand-light);
+  color: var(--brand-dark);
+  text-align: center;
+  padding: 1.6rem 1rem;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, transform .05s ease;
+}
+.photo-dropzone i { font-size: 2rem; }
+.photo-dropzone:hover { background: #ffe8d6; }
+.photo-dropzone.dragover { background: #ffe0c7; border-color: var(--brand-dark); transform: scale(1.01); }
+[data-bs-theme="dark"] .photo-dropzone { background: #2a2017; color: #f1b48a; }
+[data-bs-theme="dark"] .photo-dropzone:hover,
+[data-bs-theme="dark"] .photo-dropzone.dragover { background: #34281c; }
+
+.gallery-new-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: .5rem;
+}
+.gallery-new-grid img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: .6rem;
+  box-shadow: 0 .15rem .5rem rgba(0, 0, 0, .12);
+}
+
+/* Selected-photo preview tile with a remove (×) button (shared by the
+   restaurant form and the review form). */
+.gallery-new-item { position: relative; display: inline-block; line-height: 0; }
+.gallery-new-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .6);
+  color: #fff;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.gallery-new-remove:hover { background: #dc3545; }
+
+/* Existing photos manager (edit page) */
+.gallery-manage {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: .6rem;
+}
+.gallery-manage-thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  border-radius: .6rem;
+  overflow: hidden;
+  cursor: pointer;
+}
+.gallery-manage-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity .15s ease, filter .15s ease;
+}
+.gallery-manage-thumb input { position: absolute; opacity: 0; pointer-events: none; }
+.gallery-manage-remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .55);
+  color: #fff;
+}
+.gallery-manage-item.removing .gallery-manage-thumb img { opacity: .4; filter: grayscale(1); }
+.gallery-manage-item.removing .gallery-manage-remove { background: #dc3545; }
+.gallery-manage-item .form-control { margin-top: .4rem; font-size: .8rem; padding: .2rem .5rem; }
+
+/* ---- Modern photo gallery grid --------------------------------------- */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: .6rem;
+}
+.gallery-tile {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 0;
+  border-radius: .85rem;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--brand-light);
+  box-shadow: 0 .15rem .5rem rgba(0, 0, 0, .08);
+}
+.gallery-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .3s ease;
+}
+.gallery-tile:hover img { transform: scale(1.09); }
+.gallery-tile-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.4rem;
+  opacity: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, .45), rgba(0, 0, 0, .05));
+  transition: opacity .2s ease;
+}
+.gallery-tile:hover .gallery-tile-overlay,
+.gallery-tile:focus-visible .gallery-tile-overlay { opacity: 1; }
+[data-bs-theme="dark"] .gallery-tile { background: #1a1f25; }
+
+/* ---- In-place review editing ----------------------------------------- */
+.review-edit { display: none; }
+.review-card.editing .review-view { display: none; }
+.review-card.editing .review-edit { display: block; }
+
+/* Existing review photos shown in the edit form, with a remove toggle */
+.review-edit-thumb {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+.review-edit-thumb img {
+  height: 90px;
+  width: 90px;
+  object-fit: cover;
+  border-radius: .5rem;
+  border: 1px solid var(--bs-border-color, #dee2e6);
+  transition: opacity .15s ease, filter .15s ease;
+}
+.review-edit-thumb input { position: absolute; opacity: 0; pointer-events: none; }
+.review-edit-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .55);
+  color: #fff;
+  font-size: .8rem;
+}
+.review-edit-thumb.removing img { opacity: .45; filter: grayscale(1); outline: 2px solid #dc3545; }
+.review-edit-thumb.removing .review-edit-remove { background: #dc3545; }
+
+/* Thumbnails of freshly chosen review photos */
+.review-new-preview img {
+  height: 84px;
+  width: 84px;
+  object-fit: cover;
+  border-radius: .5rem;
+  box-shadow: 0 .15rem .5rem rgba(0, 0, 0, .12);
+}
+
+/* ---- Gallery editor (restaurant form) -------------------------------- */
+.gallery-edit-card {
+  border: 1px solid var(--bs-border-color, #dee2e6);
+  border-radius: .6rem;
+  overflow: hidden;
+  background: var(--bs-body-bg, #fff);
+  transition: border-color .15s ease, opacity .15s ease;
+}
+.gallery-edit-thumb {
+  height: 130px;
+  background: var(--brand-light);
+}
+.gallery-edit-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gallery-edit-card.to-delete {
+  opacity: .5;
+  border-color: #dc3545;
+}
+.gallery-edit-card.to-delete .gallery-edit-thumb img { filter: grayscale(1); }
+
+.gallery-new-preview {
+  height: 84px;
+  width: 84px;
+  object-fit: cover;
+  border-radius: .5rem;
+  box-shadow: 0 .15rem .5rem rgba(0, 0, 0, .12);
+}
+
+/* ---- Dark mode ------------------------------------------------------- */
+[data-bs-theme="dark"] {
+  --brand-light: #2a2017;
+}
+[data-bs-theme="dark"] body.bg-light { background-color: #15181c !important; }
+[data-bs-theme="dark"] .card { --bs-card-bg: #1f242b; --bs-card-border-color: #2c333c; }
+[data-bs-theme="dark"] .bg-white { background-color: #1f242b !important; }
+[data-bs-theme="dark"] .badge.bg-light {
+  background-color: #2a313a !important;
+  color: #e9ecef !important;
+  border-color: #3a424d !important;
+}
+[data-bs-theme="dark"] .card-img-wrap { background: #1a1f25; }
+[data-bs-theme="dark"] .photo-drop { background: #2a2017; }
+[data-bs-theme="dark"] .photo-drop:hover { background: #34281c; }
+[data-bs-theme="dark"] .gallery-edit-thumb { background: #1a1f25; }
+[data-bs-theme="dark"] .star-input label { color: #495057; }

@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% if is_create %}{% trans "Add restaurant" %}{% else %}{% trans "Edit restaurant" %}{% endif %}{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <h1 class="h3 mb-4">
+      {% if is_create %}<i class="bi bi-plus-circle"></i> {% trans "Add a restaurant" %}
+      {% else %}<i class="bi bi-pencil-square"></i> {% trans "Edit restaurant" %}{% endif %}
+    </h1>
+
+    <form method="post" enctype="multipart/form-data" class="card shadow-sm">
+      <div class="card-body">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        {% for field in form %}
+          {% if field.name == 'latitude' or field.name == 'longitude' %}
+          {% else %}
+            <div class="mb-3">
+              <label for="{{ field.id_for_label }}" class="form-label fw-semibold">
+                {{ field.label }}{% if field.field.required %} <span class="text-danger">*</span>{% endif %}
+              </label>
+              {{ field }}
+              {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+              {% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+            </div>
+          {% endif %}
+        {% endfor %}
+
+        {# Map picker for coordinates (#5) #}
+        <div class="mb-3">
+          <label class="form-label fw-semibold">{% trans "Location on map" %}</label>
+          <div class="form-text mb-2">{% trans "Click on the map to set the restaurant's location." %}</div>
+          <div id="picker-map"></div>
+          <div class="row g-2 mt-1">
+            <div class="col">
+              <label class="form-label small text-muted">{{ form.latitude.label }}</label>
+              {{ form.latitude }}
+            </div>
+            <div class="col">
+              <label class="form-label small text-muted">{{ form.longitude.label }}</label>
+              {{ form.longitude }}
+            </div>
+          </div>
+        </div>
+
+        {# Gallery photos — full CRUD (#5) #}
+        <hr class="my-4">
+        <div class="mb-2">
+          <label class="form-label fw-semibold"><i class="bi bi-images"></i> {% trans "Photos" %}</label>
+          <div class="form-text">{% trans "Add as many photos as you like — they appear in the slideshow and gallery." %}</div>
+        </div>
+
+        {{ formset.management_form }}
+        {% if formset.non_form_errors %}
+          <div class="alert alert-danger">{{ formset.non_form_errors }}</div>
+        {% endif %}
+
+        {# Existing photos — tap the trash badge to mark for removal, edit caption below #}
+        {% if formset.forms %}
+          <div class="gallery-manage mb-3">
+            {% for f in formset %}
+              {% if f.instance.pk and f.instance.image %}
+                <div class="gallery-manage-item">
+                  {{ f.id }}
+                  <label class="gallery-manage-thumb">
+                    <img src="{{ f.instance.image.url }}" alt="">
+                    <input type="checkbox" name="{{ f.DELETE.html_name }}" id="{{ f.DELETE.id_for_label }}"
+                           {% if f.DELETE.value %}checked{% endif %} class="js-del-existing">
+                    <span class="gallery-manage-remove" title="{% trans 'Remove' %}"><i class="bi bi-trash"></i></span>
+                  </label>
+                  {{ f.caption }}
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        {# Add new photos — click or drag, as many as you want #}
+        <div id="dropZone" class="photo-dropzone" tabindex="0" role="button"
+             aria-label="{% trans 'Add photos' %}">
+          <i class="bi bi-cloud-arrow-up"></i>
+          <div class="fw-semibold mt-1">{% trans "Click or drag photos here" %}</div>
+          <div class="small text-muted">{% trans "You can select several at once" %}</div>
+          <input type="file" name="new_images" id="newImagesInput" accept="image/*" multiple class="d-none">
+        </div>
+        <div id="newImagesPreview" class="gallery-new-grid mt-3"></div>
+      </div>
+      <div class="card-footer bg-white d-flex justify-content-between">
+        <a href="{% if restaurant %}{{ restaurant.get_absolute_url }}{% else %}{% url 'restaurant_list' %}{% endif %}"
+           class="btn btn-outline-secondary">{% trans "Cancel" %}</a>
+        <button type="submit" class="btn btn-brand">
+          <i class="bi bi-check-lg"></i> {% trans "Save" %}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const latInput = document.getElementById('id_latitude');
+    const lngInput = document.getElementById('id_longitude');
+    const startLat = parseFloat(latInput.value) || 41.311081;
+    const startLng = parseFloat(lngInput.value) || 69.240562;
+
+    const map = L.map('picker-map').setView([startLat, startLng], 13);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    let marker = L.marker([startLat, startLng], {draggable: true}).addTo(map);
+
+    function setCoords(lat, lng) {
+      latInput.value = lat.toFixed(6);
+      lngInput.value = lng.toFixed(6);
+    }
+    map.on('click', function (e) {
+      marker.setLatLng(e.latlng);
+      setCoords(e.latlng.lat, e.latlng.lng);
+    });
+    marker.on('dragend', function (e) {
+      const p = e.target.getLatLng();
+      setCoords(p.lat, p.lng);
+    });
+  </script>
+  <script>
+    // Drag-and-drop + click uploader for new gallery photos. Selections
+    // accumulate (re-opening the dialog adds rather than replaces).
+    (function () {
+      var zone = document.getElementById('dropZone');
+      var input = document.getElementById('newImagesInput');
+      var preview = document.getElementById('newImagesPreview');
+      if (!zone || !input || !preview) return;
+      var uploader = window.GR_setupPhotoInput(input, preview);
+
+      zone.addEventListener('click', function () { input.click(); });
+      zone.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); }
+      });
+      ['dragenter', 'dragover'].forEach(function (ev) {
+        zone.addEventListener(ev, function (e) { e.preventDefault(); zone.classList.add('dragover'); });
+      });
+      ['dragleave', 'drop'].forEach(function (ev) {
+        zone.addEventListener(ev, function (e) { e.preventDefault(); zone.classList.remove('dragover'); });
+      });
+      zone.addEventListener('drop', function (e) {
+        if (uploader) uploader.addFiles(e.dataTransfer.files);
+      });
+    })();
+
+    // Visually mark existing gallery photos flagged for removal.
+    document.querySelectorAll('.js-del-existing').forEach(function (cb) {
+      function sync() { cb.closest('.gallery-manage-item').classList.toggle('removing', cb.checked); }
+      cb.addEventListener('change', sync);
+      sync();
+    });
+  </script>
+{% endblock %}

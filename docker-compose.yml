@@ -1,0 +1,25 @@
+services:
+  web:
+    build: .
+    image: gourmet-reviews
+    container_name: gourmet-reviews
+    ports:
+      - "8000:8000"          # access at http://<VM-IP>:8000/
+    environment:
+      DJANGO_DEBUG: "0"
+      # "*" accepts any host — fine for a local server. For a fixed address,
+      # set this to your VM IP/hostname instead, e.g. "192.168.1.50,myhost".
+      DJANGO_ALLOWED_HOSTS: "*"
+      # CHANGE THIS to a long random string before any real use.
+      DJANGO_SECRET_KEY: "please-change-me-to-a-random-50-char-secret"
+      DJANGO_DB_PATH: "/app/data/db.sqlite3"
+      # If you serve over HTTPS or a domain, list it here, e.g.
+      # DJANGO_CSRF_TRUSTED_ORIGINS: "https://reviews.example.com"
+    volumes:
+      - db_data:/app/data     # SQLite database (persists across restarts)
+      - media_data:/app/media # uploaded photos (persists across restarts)
+    restart: unless-stopped
+
+volumes:
+  db_data:
+  media_data:

@@ -1,0 +1,25 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Django build artifacts
+staticfiles/
+data/
+
+# Demo database and uploaded photos are intentionally committed so the
+# project ships ready to run (db.sqlite3 and media/ are NOT ignored).
+
+# OS
+.DS_Store
+
+# Working files that aren't part of the application
+things to fix/
+*.docx
+
+# Editor / agent local config
+.claude/
+
+# Build artifacts kept in repo: locale/*.mo are intentionally committed

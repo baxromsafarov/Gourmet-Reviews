@@ -1,0 +1,18 @@
+# Keep the build context small. We DO keep media/ and db.sqlite3 so the
+# demo ships with photos and sample data baked in.
+venv/
+__pycache__/
+*.py[cod]
+.git/
+.gitignore
+staticfiles/
+docs/
+*.docx
+*.pptx
+*.md
+.DS_Store
+/tmp
+build_docs.py
+build_ppt.py
+fill_translations.py
+コワーク*.docx

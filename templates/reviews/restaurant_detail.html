@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+{% load i18n review_extras %}
+
+{% block title %}{{ restaurant.name }} — {% trans "Gourmet Reviews" %}{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{% url 'restaurant_list' %}">{% trans "Restaurants" %}</a></li>
+    <li class="breadcrumb-item active">{{ restaurant.name }}</li>
+  </ol>
+</nav>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    {# Header card #}
+    <div class="card shadow-sm mb-4">
+      {% with photos=restaurant.all_photos %}
+        {% if photos|length > 1 %}
+          {# Swipeable carousel of all restaurant photos (main + gallery) #}
+          <div id="photoCarousel" class="carousel slide photo-carousel">
+            <div class="carousel-indicators">
+              {% for p in photos %}
+                <button type="button" data-bs-target="#photoCarousel" data-bs-slide-to="{{ forloop.counter0 }}"
+                        {% if forloop.first %}class="active" aria-current="true"{% endif %}
+                        aria-label="{% blocktrans with n=forloop.counter %}Photo {{ n }}{% endblocktrans %}"></button>
+              {% endfor %}
+            </div>
+            <div class="carousel-inner">
+              {% for p in photos %}
+                <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                  <div class="carousel-img-wrap">
+                    <img src="{{ p }}" alt="{{ restaurant.name }}"
+                         class="js-lightbox" data-group="gallery" data-src="{{ p }}">
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#photoCarousel" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#photoCarousel" data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            </button>
+          </div>
+        {% elif photos %}
+          <div class="card-img-wrap" style="height:300px;">
+            <img src="{{ photos.0 }}" alt="{{ restaurant.name }}"
+                 class="js-lightbox" data-group="gallery" data-src="{{ photos.0 }}">
+          </div>
+        {% endif %}
+      {% endwith %}
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+          <div>
+            <h1 class="h3 mb-1">{{ restaurant.name }}</h1>
+            <div>
+              {% if restaurant.category %}
+                <span class="badge bg-light text-dark border">{{ restaurant.category.icon }} {{ restaurant.category.name }}</span>
+              {% endif %}
+              <span class="badge bg-light text-dark border">{{ restaurant.get_price_range_display }}</span>
+            </div>
+          </div>
+          <div class="text-end">
+            {% if restaurant.average_rating %}
+              <div class="display-6 fw-bold text-brand">{{ restaurant.average_rating|floatformat:1 }}</div>
+              {% stars restaurant.average_rating %}
+              <div class="text-muted small">{{ restaurant.review_count }} {% trans "reviews" %}</div>
+            {% else %}
+              <span class="text-muted">{% trans "No reviews yet" %}</span>
+            {% endif %}
+          </div>
+        </div>
+
+        {% if restaurant.description %}
+          <p class="mt-3 mb-2">{{ restaurant.description|linebreaksbr }}</p>
+        {% endif %}
+        <ul class="list-unstyled text-muted small mb-0">
+          <li><i class="bi bi-geo-alt"></i> {{ restaurant.address }}</li>
+          {% if restaurant.phone %}<li><i class="bi bi-telephone"></i> {{ restaurant.phone }}</li>{% endif %}
+        </ul>
+
+        {% if user == restaurant.created_by or user.is_staff %}
+          <div class="mt-3">
+            <a href="{% url 'restaurant_edit' restaurant.pk %}" class="btn btn-sm btn-outline-secondary">
+              <i class="bi bi-pencil"></i> {% trans "Edit" %}</a>
+            <a href="{% url 'restaurant_delete' restaurant.pk %}" class="btn btn-sm btn-outline-danger">
+              <i class="bi bi-trash"></i> {% trans "Delete" %}</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    {# Photo gallery (#5) — modern grid; click any tile to open the lightbox #}
+    {% with photos=restaurant.all_photos %}
+      {% if photos %}
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <h2 class="h5 mb-0"><i class="bi bi-images"></i> {% trans "Gallery" %}</h2>
+          <span class="badge text-bg-light border">{{ photos|length }} {% trans "photos" %}</span>
+        </div>
+        <div class="gallery-grid mb-4">
+          {% for p in photos %}
+            <button type="button" class="gallery-tile js-lightbox" data-group="gallery" data-src="{{ p }}">
+              <img src="{{ p }}" alt="{{ restaurant.name }}" loading="lazy">
+              <span class="gallery-tile-overlay"><i class="bi bi-arrows-fullscreen"></i></span>
+            </button>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {# Reviews (#2, #3) — a user may post several #}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="h5 mb-0"><i class="bi bi-chat-square-text"></i> {% trans "Reviews" %} ({{ restaurant.review_count }})</h2>
+      {% if user.is_authenticated %}
+        <button class="btn btn-brand btn-sm" type="button" data-bs-toggle="collapse"
+                data-bs-target="#reviewFormWrap" aria-controls="reviewFormWrap"
+                aria-expanded="{{ open_new|yesno:'true,false' }}">
+          <i class="bi bi-star"></i> {% trans "Write a review" %}
+        </button>
+      {% else %}
+        <a href="{% url 'login' %}?next={{ request.path }}" class="btn btn-outline-secondary btn-sm">
+          {% trans "Log in to review" %}
+        </a>
+      {% endif %}
+    </div>
+
+    {# Write-a-review box (#2, #5) — always available to signed-in users #}
+    {% if user.is_authenticated %}
+      <div class="collapse {% if open_new %}show{% endif %}" id="reviewFormWrap">
+        <div class="card review-form-card shadow-sm mb-4">
+          <div class="card-body">
+            <h3 class="h6 mb-3"><i class="bi bi-stars"></i> {% trans "Share your experience" %}</h3>
+            {% include "reviews/_review_form.html" with form=new_form review=None review_photo_error=new_photo_error %}
+          </div>
+        </div>
+      </div>
+    {% endif %}
+
+    {% for review in reviews %}
+      <div class="card review-card shadow-sm mb-3 js-review{% if review.edit_form %} is-own{% endif %}{% if review.open_edit %} editing{% endif %}"
+           id="review{{ review.pk }}">
+        <div class="card-body">
+          {# ---------- read view ---------- #}
+          <div class="review-view">
+            <div class="d-flex justify-content-between">
+              <div>
+                <span class="fw-semibold"><i class="bi bi-person-circle"></i> {{ review.user.username }}</span>
+                {% if review.user == restaurant.created_by %}
+                  <span class="badge bg-secondary">{% trans "Owner" %}</span>
+                {% endif %}
+              </div>
+              {% stars review.rating %}
+            </div>
+            {% if review.title %}<h6 class="mt-2 mb-1">{{ review.title }}</h6>{% endif %}
+            <p class="mb-2">{{ review.comment|linebreaksbr }}</p>
+            {% with photos=review.images.all %}
+              {% if photos %}
+                <div class="review-photos mb-2">
+                  {% for ph in photos %}
+                    <img src="{{ ph.image.url }}" alt="" class="review-photo rounded js-lightbox"
+                         data-group="review-{{ review.pk }}" data-src="{{ ph.image.url }}">
+                  {% endfor %}
+                </div>
+              {% endif %}
+            {% endwith %}
+            <div class="d-flex justify-content-between align-items-center">
+              <small class="text-muted">{{ review.created_at|date:"Y/m/d H:i" }}</small>
+              {% if review.edit_form or user.is_staff %}
+                <span>
+                  {% if review.edit_form %}
+                    <button type="button" class="btn btn-sm btn-link text-secondary p-0 me-2 js-edit-review">{% trans "Edit" %}</button>
+                  {% endif %}
+                  <a href="{% url 'review_delete' review.pk %}" class="btn btn-sm btn-link text-danger p-0">{% trans "Delete" %}</a>
+                </span>
+              {% endif %}
+            </div>
+          </div>
+
+          {# ---------- edit-in-place (own review only) ---------- #}
+          {% if review.edit_form %}
+            <div class="review-edit">
+              <h3 class="h6 mb-3"><i class="bi bi-pencil-square"></i> {% trans "Edit your review" %}</h3>
+              {% include "reviews/_review_form.html" with form=review.edit_form review=review review_photo_error=review.edit_photo_error %}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-muted">{% trans "No reviews yet. Be the first to write one!" %}</p>
+    {% endfor %}
+  </div>
+
+  {# Sidebar: map (#5) #}
+  <div class="col-lg-4">
+    <div class="card shadow-sm sticky-lg-top detail-map-card" style="top:80px;">
+      <div class="card-header bg-white fw-semibold"><i class="bi bi-map"></i> {% trans "Location" %}</div>
+      <div class="card-body p-2">
+        <div id="map"></div>
+        <p class="text-muted small mt-2 mb-0"><i class="bi bi-geo-alt"></i> {{ restaurant.address }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const lat = {{ restaurant.latitude|stringformat:"f" }};
+    const lng = {{ restaurant.longitude|stringformat:"f" }};
+    const map = L.map('map').setView([lat, lng], 15);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+    L.marker([lat, lng]).addTo(map).bindPopup("{{ restaurant.name|escapejs }}");
+  </script>
+  <script>
+    // After a validation error the server re-opens the relevant form — scroll to it.
+    {% if open_new %}
+    (function () {
+      var wrap = document.getElementById('reviewFormWrap');
+      if (wrap) wrap.scrollIntoView({behavior: 'smooth', block: 'center'});
+    })();
+    {% endif %}
+    (function () {
+      var editing = document.querySelector('.js-review.editing');
+      if (editing) editing.scrollIntoView({behavior: 'smooth', block: 'center'});
+    })();
+  </script>
+{% endblock %}

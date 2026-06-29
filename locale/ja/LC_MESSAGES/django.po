@@ -1,0 +1,432 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-06-22 00:14+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: config/settings.py:117
+msgid "Japanese"
+msgstr "日本語"
+
+#: config/settings.py:118
+msgid "Uzbek"
+msgstr "ウズベク語"
+
+#: config/settings.py:119
+msgid "Russian"
+msgstr "ロシア語"
+
+#: config/settings.py:120
+msgid "English"
+msgstr "英語"
+
+#: reviews/admin.py:26 reviews/models.py:85
+msgid "restaurants"
+msgstr "レストラン"
+
+#: reviews/admin.py:58
+msgid "Gourmet Reviews — Administration"
+msgstr "グルメレビュー — 管理画面"
+
+#: reviews/admin.py:59
+msgid "Gourmet Reviews Admin"
+msgstr "グルメレビュー管理"
+
+#: reviews/admin.py:60
+msgid "Site management"
+msgstr "サイト管理"
+
+#: reviews/forms.py:32
+msgid "Email"
+msgstr "メールアドレス"
+
+#: reviews/models.py:17
+msgid "category name"
+msgstr "カテゴリ名"
+
+#: reviews/models.py:20
+msgid "icon"
+msgstr "アイコン"
+
+#: reviews/models.py:23
+msgid "An emoji shown next to the category, e.g. 🍣"
+msgstr "カテゴリの横に表示される絵文字（例：🍣）"
+
+#: reviews/models.py:27 reviews/models.py:47
+msgid "category"
+msgstr "カテゴリ"
+
+#: reviews/models.py:28
+msgid "categories"
+msgstr "カテゴリ"
+
+#: reviews/models.py:39
+msgid "¥ (budget)"
+msgstr "¥（リーズナブル）"
+
+#: reviews/models.py:40
+msgid "¥¥ (moderate)"
+msgstr "¥¥（普通）"
+
+#: reviews/models.py:41
+msgid "¥¥¥ (expensive)"
+msgstr "¥¥¥（高め）"
+
+#: reviews/models.py:42
+msgid "¥¥¥¥ (luxury)"
+msgstr "¥¥¥¥（高級）"
+
+#: reviews/models.py:44
+msgid "restaurant name"
+msgstr "店舗名"
+
+#: reviews/models.py:53
+msgid "description"
+msgstr "説明"
+
+#: reviews/models.py:54
+msgid "address"
+msgstr "住所"
+
+#: reviews/models.py:55
+msgid "phone"
+msgstr "電話番号"
+
+#: reviews/models.py:57
+msgid "price range"
+msgstr "価格帯"
+
+#: reviews/models.py:65
+msgid "latitude"
+msgstr "緯度"
+
+#: reviews/models.py:66
+msgid "longitude"
+msgstr "経度"
+
+#: reviews/models.py:69
+msgid "main photo"
+msgstr "メイン写真"
+
+#: reviews/models.py:74
+msgid "registered by"
+msgstr "登録者"
+
+#: reviews/models.py:84 reviews/models.py:111 reviews/models.py:135
+msgid "restaurant"
+msgstr "レストラン"
+
+#: reviews/models.py:113 reviews/models.py:151
+msgid "photo"
+msgstr "写真"
+
+#: reviews/models.py:114
+msgid "caption"
+msgstr "キャプション"
+
+#: reviews/models.py:117
+msgid "restaurant photo"
+msgstr "店舗写真"
+
+#: reviews/models.py:118
+msgid "restaurant photos"
+msgstr "店舗写真"
+
+#: reviews/models.py:141
+msgid "author"
+msgstr "投稿者"
+
+#: reviews/models.py:144
+msgid "rating"
+msgstr "評価"
+
+#: reviews/models.py:146
+msgid "1 (poor) to 5 (excellent)"
+msgstr "1（低い）〜5（高い）"
+
+#: reviews/models.py:148
+msgid "title"
+msgstr "タイトル"
+
+#: reviews/models.py:149
+msgid "comment"
+msgstr "コメント"
+
+#: reviews/models.py:157
+msgid "review"
+msgstr "口コミ"
+
+#: reviews/models.py:158 templates/reviews/restaurant_detail.html:42
+#: templates/reviews/restaurant_list.html:73
+msgid "reviews"
+msgstr "口コミ"
+
+#: reviews/views.py:83
+msgid "Restaurant registered successfully."
+msgstr "レストランを登録しました。"
+
+#: reviews/views.py:99
+msgid "You can only edit restaurants you added."
+msgstr "自分が登録したレストランのみ編集できます。"
+
+#: reviews/views.py:106
+msgid "Restaurant updated."
+msgstr "レストラン情報を更新しました。"
+
+#: reviews/views.py:122
+msgid "You can only delete restaurants you added."
+msgstr "自分が登録したレストランのみ削除できます。"
+
+#: reviews/views.py:127
+msgid "Restaurant deleted."
+msgstr "レストランを削除しました。"
+
+#: reviews/views.py:151
+msgid "Your review has been saved."
+msgstr "口コミを保存しました。"
+
+#: reviews/views.py:167
+msgid "You can only delete your own review."
+msgstr "自分の口コミのみ削除できます。"
+
+#: reviews/views.py:173
+msgid "Review deleted."
+msgstr "口コミを削除しました。"
+
+#: reviews/views.py:187
+msgid "Welcome! Your account has been created."
+msgstr "ようこそ！アカウントが作成されました。"
+
+#: templates/base.html:7 templates/base.html:17 templates/base.html:116
+#: templates/reviews/restaurant_detail.html:4
+msgid "Gourmet Reviews"
+msgstr "グルメレビュー"
+
+#: templates/base.html:28
+msgid "Search by name, area, keyword…"
+msgstr "店名・エリア・キーワードで検索…"
+
+#: templates/base.html:38 templates/reviews/restaurant_form.html:4
+msgid "Add restaurant"
+msgstr "レストランを追加"
+
+#: templates/base.html:75
+msgid "Admin panel"
+msgstr "管理パネル"
+
+#: templates/base.html:82
+msgid "Log out"
+msgstr "ログアウト"
+
+#: templates/base.html:89 templates/registration/login.html:4
+#: templates/registration/login.html:11 templates/registration/login.html:28
+#: templates/registration/signup.html:27
+msgid "Log in"
+msgstr "ログイン"
+
+#: templates/base.html:91 templates/registration/login.html:32
+#: templates/registration/signup.html:4 templates/registration/signup.html:23
+msgid "Sign up"
+msgstr "新規登録"
+
+#: templates/base.html:116
+msgid "Co-work project"
+msgstr "コワーク課題"
+
+#: templates/base.html:117
+msgid "Multilingual restaurant review site"
+msgstr "多言語対応レストラン口コミサイト"
+
+#: templates/registration/login.html:14
+msgid "Your username and password didn't match. Please try again."
+msgstr "ユーザー名またはパスワードが正しくありません。もう一度お試しください。"
+
+#: templates/registration/login.html:20
+msgid "Username"
+msgstr "ユーザー名"
+
+#: templates/registration/login.html:24
+msgid "Password"
+msgstr "パスワード"
+
+#: templates/registration/login.html:32
+msgid "No account?"
+msgstr "アカウントをお持ちでないですか？"
+
+#: templates/registration/signup.html:11
+msgid "Create an account"
+msgstr "アカウントを作成"
+
+#: templates/registration/signup.html:27
+msgid "Already have an account?"
+msgstr "すでにアカウントをお持ちですか？"
+
+#: templates/reviews/restaurant_confirm_delete.html:4
+msgid "Delete restaurant"
+msgstr "レストランを削除"
+
+#: templates/reviews/restaurant_confirm_delete.html:12
+msgid "Delete this restaurant?"
+msgstr "このレストランを削除しますか？"
+
+#: templates/reviews/restaurant_confirm_delete.html:14
+#, python-format
+msgid "\"%(name)s\" and all of its reviews will be permanently removed."
+msgstr "「%(name)s」とそのすべての口コミが完全に削除されます。"
+
+#: templates/reviews/restaurant_confirm_delete.html:18
+#: templates/reviews/restaurant_form.html:58
+#: templates/reviews/review_confirm_delete.html:16
+#: templates/reviews/review_form.html:29
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: templates/reviews/restaurant_confirm_delete.html:19
+#: templates/reviews/restaurant_detail.html:62
+#: templates/reviews/restaurant_detail.html:117
+#: templates/reviews/review_confirm_delete.html:17
+msgid "Delete"
+msgstr "削除"
+
+#: templates/reviews/restaurant_detail.html:13
+msgid "Restaurants"
+msgstr "レストラン一覧"
+
+#: templates/reviews/restaurant_detail.html:44
+msgid "No reviews yet"
+msgstr "まだ口コミがありません"
+
+#: templates/reviews/restaurant_detail.html:60
+#: templates/reviews/restaurant_detail.html:116
+msgid "Edit"
+msgstr "編集"
+
+#: templates/reviews/restaurant_detail.html:70
+msgid "Photos"
+msgstr "写真"
+
+#: templates/reviews/restaurant_detail.html:82
+msgid "Reviews"
+msgstr "口コミ"
+
+#: templates/reviews/restaurant_detail.html:85
+#: templates/reviews/review_form.html:10
+msgid "Edit your review"
+msgstr "口コミを編集"
+
+#: templates/reviews/restaurant_detail.html:86
+#: templates/reviews/review_form.html:4 templates/reviews/review_form.html:10
+msgid "Write a review"
+msgstr "口コミを書く"
+
+#: templates/reviews/restaurant_detail.html:90
+msgid "Log in to review"
+msgstr "ログインして口コミを書く"
+
+#: templates/reviews/restaurant_detail.html:102
+msgid "Owner"
+msgstr "オーナー"
+
+#: templates/reviews/restaurant_detail.html:124
+msgid "No reviews yet. Be the first to write one!"
+msgstr "まだ口コミがありません。最初の口コミを書きましょう！"
+
+#: templates/reviews/restaurant_detail.html:131
+msgid "Location"
+msgstr "場所"
+
+#: templates/reviews/restaurant_form.html:4
+#: templates/reviews/restaurant_form.html:15
+msgid "Edit restaurant"
+msgstr "レストランを編集"
+
+#: templates/reviews/restaurant_form.html:14
+msgid "Add a restaurant"
+msgstr "レストランを追加"
+
+#: templates/reviews/restaurant_form.html:41
+msgid "Location on map"
+msgstr "地図上の場所"
+
+#: templates/reviews/restaurant_form.html:42
+msgid "Click on the map to set the restaurant's location."
+msgstr "地図をクリックしてレストランの場所を設定してください。"
+
+#: templates/reviews/restaurant_form.html:60
+msgid "Save"
+msgstr "保存"
+
+#: templates/reviews/restaurant_list.html:6
+msgid "Find great restaurants"
+msgstr "すてきなレストランを見つけよう"
+
+#: templates/reviews/restaurant_list.html:7
+msgid ""
+"Read and share reviews in your language — Japanese, Uzbek, Russian, English."
+msgstr "あなたの言語で口コミを読んで共有しよう — 日本語・ウズベク語・ロシア語・英語。"
+
+#: templates/reviews/restaurant_list.html:14
+msgid "All"
+msgstr "すべて"
+
+#: templates/reviews/restaurant_list.html:27
+#, python-format
+msgid "%(counter)s result for \"%(query)s\""
+msgid_plural "%(counter)s results for \"%(query)s\""
+msgstr[0] "「%(query)s」の検索結果 %(counter)s件"
+
+#: templates/reviews/restaurant_list.html:29
+#, python-format
+msgid "%(counter)s restaurant"
+msgid_plural "%(counter)s restaurants"
+msgstr[0] "%(counter)s 件のレストラン"
+
+#: templates/reviews/restaurant_list.html:35
+msgid "Sort by"
+msgstr "並び替え"
+
+#: templates/reviews/restaurant_list.html:37
+msgid "Newest"
+msgstr "新着順"
+
+#: templates/reviews/restaurant_list.html:38
+msgid "Highest rated"
+msgstr "評価が高い順"
+
+#: templates/reviews/restaurant_list.html:39
+msgid "Most reviewed"
+msgstr "口コミが多い順"
+
+#: templates/reviews/restaurant_list.html:84
+msgid "No restaurants found."
+msgstr "レストランが見つかりませんでした。"
+
+#: templates/reviews/restaurant_list.html:87
+msgid "Be the first to add one"
+msgstr "最初のレストランを登録する"
+
+#: templates/reviews/review_confirm_delete.html:4
+msgid "Delete review"
+msgstr "口コミを削除"
+
+#: templates/reviews/review_confirm_delete.html:12
+msgid "Delete this review?"
+msgstr "この口コミを削除しますか？"
+
+#: templates/reviews/review_form.html:30
+msgid "Submit review"
+msgstr "口コミを投稿"

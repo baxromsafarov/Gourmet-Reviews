@@ -1,0 +1,10 @@
+# Runtime dependencies
+Django==4.2.30
+Pillow==11.3.0
+
+# Production server + static file serving (used in Docker)
+gunicorn==23.0.0
+whitenoise==6.11.0
+
+# Build-time only (translation compilation); not needed to run the site
+polib==1.2.0

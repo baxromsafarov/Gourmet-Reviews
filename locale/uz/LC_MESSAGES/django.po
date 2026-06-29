@@ -1,0 +1,433 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-06-22 00:14+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: config/settings.py:117
+msgid "Japanese"
+msgstr "Yapon tili"
+
+#: config/settings.py:118
+msgid "Uzbek"
+msgstr "O‘zbek tili"
+
+#: config/settings.py:119
+msgid "Russian"
+msgstr "Rus tili"
+
+#: config/settings.py:120
+msgid "English"
+msgstr "Ingliz tili"
+
+#: reviews/admin.py:26 reviews/models.py:85
+msgid "restaurants"
+msgstr "restoranlar"
+
+#: reviews/admin.py:58
+msgid "Gourmet Reviews — Administration"
+msgstr "Gourmet Reviews — Boshqaruv"
+
+#: reviews/admin.py:59
+msgid "Gourmet Reviews Admin"
+msgstr "Gourmet Reviews boshqaruvi"
+
+#: reviews/admin.py:60
+msgid "Site management"
+msgstr "Sayt boshqaruvi"
+
+#: reviews/forms.py:32
+msgid "Email"
+msgstr "Elektron pochta"
+
+#: reviews/models.py:17
+msgid "category name"
+msgstr "kategoriya nomi"
+
+#: reviews/models.py:20
+msgid "icon"
+msgstr "belgi"
+
+#: reviews/models.py:23
+msgid "An emoji shown next to the category, e.g. 🍣"
+msgstr "Kategoriya yonida ko‘rsatiladigan emoji, masalan 🍣"
+
+#: reviews/models.py:27 reviews/models.py:47
+msgid "category"
+msgstr "kategoriya"
+
+#: reviews/models.py:28
+msgid "categories"
+msgstr "kategoriyalar"
+
+#: reviews/models.py:39
+msgid "¥ (budget)"
+msgstr "¥ (arzon)"
+
+#: reviews/models.py:40
+msgid "¥¥ (moderate)"
+msgstr "¥¥ (o‘rtacha)"
+
+#: reviews/models.py:41
+msgid "¥¥¥ (expensive)"
+msgstr "¥¥¥ (qimmat)"
+
+#: reviews/models.py:42
+msgid "¥¥¥¥ (luxury)"
+msgstr "¥¥¥¥ (hashamatli)"
+
+#: reviews/models.py:44
+msgid "restaurant name"
+msgstr "restoran nomi"
+
+#: reviews/models.py:53
+msgid "description"
+msgstr "tavsif"
+
+#: reviews/models.py:54
+msgid "address"
+msgstr "manzil"
+
+#: reviews/models.py:55
+msgid "phone"
+msgstr "telefon"
+
+#: reviews/models.py:57
+msgid "price range"
+msgstr "narx darajasi"
+
+#: reviews/models.py:65
+msgid "latitude"
+msgstr "kenglik"
+
+#: reviews/models.py:66
+msgid "longitude"
+msgstr "uzunlik"
+
+#: reviews/models.py:69
+msgid "main photo"
+msgstr "asosiy rasm"
+
+#: reviews/models.py:74
+msgid "registered by"
+msgstr "ro‘yxatga oluvchi"
+
+#: reviews/models.py:84 reviews/models.py:111 reviews/models.py:135
+msgid "restaurant"
+msgstr "restoran"
+
+#: reviews/models.py:113 reviews/models.py:151
+msgid "photo"
+msgstr "rasm"
+
+#: reviews/models.py:114
+msgid "caption"
+msgstr "izoh"
+
+#: reviews/models.py:117
+msgid "restaurant photo"
+msgstr "restoran rasmi"
+
+#: reviews/models.py:118
+msgid "restaurant photos"
+msgstr "restoran rasmlari"
+
+#: reviews/models.py:141
+msgid "author"
+msgstr "muallif"
+
+#: reviews/models.py:144
+msgid "rating"
+msgstr "baho"
+
+#: reviews/models.py:146
+msgid "1 (poor) to 5 (excellent)"
+msgstr "1 (yomon) — 5 (a'lo)"
+
+#: reviews/models.py:148
+msgid "title"
+msgstr "sarlavha"
+
+#: reviews/models.py:149
+msgid "comment"
+msgstr "izoh"
+
+#: reviews/models.py:157
+msgid "review"
+msgstr "sharh"
+
+#: reviews/models.py:158 templates/reviews/restaurant_detail.html:42
+#: templates/reviews/restaurant_list.html:73
+msgid "reviews"
+msgstr "sharhlar"
+
+#: reviews/views.py:83
+msgid "Restaurant registered successfully."
+msgstr "Restoran muvaffaqiyatli ro‘yxatga olindi."
+
+#: reviews/views.py:99
+msgid "You can only edit restaurants you added."
+msgstr "Faqat o‘zingiz qo‘shgan restoranlarni tahrirlay olasiz."
+
+#: reviews/views.py:106
+msgid "Restaurant updated."
+msgstr "Restoran ma'lumotlari yangilandi."
+
+#: reviews/views.py:122
+msgid "You can only delete restaurants you added."
+msgstr "Faqat o‘zingiz qo‘shgan restoranlarni o‘chira olasiz."
+
+#: reviews/views.py:127
+msgid "Restaurant deleted."
+msgstr "Restoran o‘chirildi."
+
+#: reviews/views.py:151
+msgid "Your review has been saved."
+msgstr "Sharhingiz saqlandi."
+
+#: reviews/views.py:167
+msgid "You can only delete your own review."
+msgstr "Faqat o‘z sharhingizni o‘chira olasiz."
+
+#: reviews/views.py:173
+msgid "Review deleted."
+msgstr "Sharh o‘chirildi."
+
+#: reviews/views.py:187
+msgid "Welcome! Your account has been created."
+msgstr "Xush kelibsiz! Hisobingiz yaratildi."
+
+#: templates/base.html:7 templates/base.html:17 templates/base.html:116
+#: templates/reviews/restaurant_detail.html:4
+msgid "Gourmet Reviews"
+msgstr "Gourmet Reviews"
+
+#: templates/base.html:28
+msgid "Search by name, area, keyword…"
+msgstr "Nomi, hudud yoki kalit so‘z bo‘yicha qidirish…"
+
+#: templates/base.html:38 templates/reviews/restaurant_form.html:4
+msgid "Add restaurant"
+msgstr "Restoran qo‘shish"
+
+#: templates/base.html:75
+msgid "Admin panel"
+msgstr "Boshqaruv paneli"
+
+#: templates/base.html:82
+msgid "Log out"
+msgstr "Chiqish"
+
+#: templates/base.html:89 templates/registration/login.html:4
+#: templates/registration/login.html:11 templates/registration/login.html:28
+#: templates/registration/signup.html:27
+msgid "Log in"
+msgstr "Kirish"
+
+#: templates/base.html:91 templates/registration/login.html:32
+#: templates/registration/signup.html:4 templates/registration/signup.html:23
+msgid "Sign up"
+msgstr "Ro‘yxatdan o‘tish"
+
+#: templates/base.html:116
+msgid "Co-work project"
+msgstr "Co-work loyihasi"
+
+#: templates/base.html:117
+msgid "Multilingual restaurant review site"
+msgstr "Ko‘p tilli restoran sharhlari sayti"
+
+#: templates/registration/login.html:14
+msgid "Your username and password didn't match. Please try again."
+msgstr "Foydalanuvchi nomi yoki parol noto‘g‘ri. Qaytadan urinib ko‘ring."
+
+#: templates/registration/login.html:20
+msgid "Username"
+msgstr "Foydalanuvchi nomi"
+
+#: templates/registration/login.html:24
+msgid "Password"
+msgstr "Parol"
+
+#: templates/registration/login.html:32
+msgid "No account?"
+msgstr "Hisobingiz yo‘qmi?"
+
+#: templates/registration/signup.html:11
+msgid "Create an account"
+msgstr "Hisob yaratish"
+
+#: templates/registration/signup.html:27
+msgid "Already have an account?"
+msgstr "Hisobingiz bormi?"
+
+#: templates/reviews/restaurant_confirm_delete.html:4
+msgid "Delete restaurant"
+msgstr "Restoranni o‘chirish"
+
+#: templates/reviews/restaurant_confirm_delete.html:12
+msgid "Delete this restaurant?"
+msgstr "Ushbu restoran o‘chirilsinmi?"
+
+#: templates/reviews/restaurant_confirm_delete.html:14
+#, python-format
+msgid "\"%(name)s\" and all of its reviews will be permanently removed."
+msgstr "«%(name)s» va uning barcha sharhlari butunlay o‘chiriladi."
+
+#: templates/reviews/restaurant_confirm_delete.html:18
+#: templates/reviews/restaurant_form.html:58
+#: templates/reviews/review_confirm_delete.html:16
+#: templates/reviews/review_form.html:29
+msgid "Cancel"
+msgstr "Bekor qilish"
+
+#: templates/reviews/restaurant_confirm_delete.html:19
+#: templates/reviews/restaurant_detail.html:62
+#: templates/reviews/restaurant_detail.html:117
+#: templates/reviews/review_confirm_delete.html:17
+msgid "Delete"
+msgstr "O‘chirish"
+
+#: templates/reviews/restaurant_detail.html:13
+msgid "Restaurants"
+msgstr "Restoranlar"
+
+#: templates/reviews/restaurant_detail.html:44
+msgid "No reviews yet"
+msgstr "Hali sharhlar yo‘q"
+
+#: templates/reviews/restaurant_detail.html:60
+#: templates/reviews/restaurant_detail.html:116
+msgid "Edit"
+msgstr "Tahrirlash"
+
+#: templates/reviews/restaurant_detail.html:70
+msgid "Photos"
+msgstr "Rasmlar"
+
+#: templates/reviews/restaurant_detail.html:82
+msgid "Reviews"
+msgstr "Sharhlar"
+
+#: templates/reviews/restaurant_detail.html:85
+#: templates/reviews/review_form.html:10
+msgid "Edit your review"
+msgstr "Sharhingizni tahrirlash"
+
+#: templates/reviews/restaurant_detail.html:86
+#: templates/reviews/review_form.html:4 templates/reviews/review_form.html:10
+msgid "Write a review"
+msgstr "Sharh yozish"
+
+#: templates/reviews/restaurant_detail.html:90
+msgid "Log in to review"
+msgstr "Sharh yozish uchun kiring"
+
+#: templates/reviews/restaurant_detail.html:102
+msgid "Owner"
+msgstr "Egasi"
+
+#: templates/reviews/restaurant_detail.html:124
+msgid "No reviews yet. Be the first to write one!"
+msgstr "Hali sharhlar yo‘q. Birinchi bo‘lib yozing!"
+
+#: templates/reviews/restaurant_detail.html:131
+msgid "Location"
+msgstr "Joylashuv"
+
+#: templates/reviews/restaurant_form.html:4
+#: templates/reviews/restaurant_form.html:15
+msgid "Edit restaurant"
+msgstr "Restoranni tahrirlash"
+
+#: templates/reviews/restaurant_form.html:14
+msgid "Add a restaurant"
+msgstr "Restoran qo‘shish"
+
+#: templates/reviews/restaurant_form.html:41
+msgid "Location on map"
+msgstr "Xaritadagi joylashuv"
+
+#: templates/reviews/restaurant_form.html:42
+msgid "Click on the map to set the restaurant's location."
+msgstr "Restoran joylashuvini belgilash uchun xaritani bosing."
+
+#: templates/reviews/restaurant_form.html:60
+msgid "Save"
+msgstr "Saqlash"
+
+#: templates/reviews/restaurant_list.html:6
+msgid "Find great restaurants"
+msgstr "Ajoyib restoranlarni toping"
+
+#: templates/reviews/restaurant_list.html:7
+msgid ""
+"Read and share reviews in your language — Japanese, Uzbek, Russian, English."
+msgstr ""
+"Sharhlarni o‘z tilingizda o‘qing va ulashing — yapon, o‘zbek, rus, ingliz."
+
+#: templates/reviews/restaurant_list.html:14
+msgid "All"
+msgstr "Barchasi"
+
+#: templates/reviews/restaurant_list.html:27
+#, python-format
+msgid "%(counter)s result for \"%(query)s\""
+msgid_plural "%(counter)s results for \"%(query)s\""
+msgstr[0] "«%(query)s» bo‘yicha %(counter)s ta natija"
+
+#: templates/reviews/restaurant_list.html:29
+#, python-format
+msgid "%(counter)s restaurant"
+msgid_plural "%(counter)s restaurants"
+msgstr[0] "%(counter)s ta restoran"
+
+#: templates/reviews/restaurant_list.html:35
+msgid "Sort by"
+msgstr "Saralash"
+
+#: templates/reviews/restaurant_list.html:37
+msgid "Newest"
+msgstr "Eng yangi"
+
+#: templates/reviews/restaurant_list.html:38
+msgid "Highest rated"
+msgstr "Eng yuqori baholangan"
+
+#: templates/reviews/restaurant_list.html:39
+msgid "Most reviewed"
+msgstr "Eng ko‘p sharhlangan"
+
+#: templates/reviews/restaurant_list.html:84
+msgid "No restaurants found."
+msgstr "Restoran topilmadi."
+
+#: templates/reviews/restaurant_list.html:87
+msgid "Be the first to add one"
+msgstr "Birinchi bo‘lib qo‘shing"
+
+#: templates/reviews/review_confirm_delete.html:4
+msgid "Delete review"
+msgstr "Sharhni o‘chirish"
+
+#: templates/reviews/review_confirm_delete.html:12
+msgid "Delete this review?"
+msgstr "Ushbu sharh o‘chirilsinmi?"
+
+#: templates/reviews/review_form.html:30
+msgid "Submit review"
+msgstr "Sharhni yuborish"

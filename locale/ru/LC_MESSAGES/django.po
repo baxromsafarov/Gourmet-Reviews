@@ -1,0 +1,440 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-06-22 00:14+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
+
+#: config/settings.py:117
+msgid "Japanese"
+msgstr "Японский"
+
+#: config/settings.py:118
+msgid "Uzbek"
+msgstr "Узбекский"
+
+#: config/settings.py:119
+msgid "Russian"
+msgstr "Русский"
+
+#: config/settings.py:120
+msgid "English"
+msgstr "Английский"
+
+#: reviews/admin.py:26 reviews/models.py:85
+msgid "restaurants"
+msgstr "рестораны"
+
+#: reviews/admin.py:58
+msgid "Gourmet Reviews — Administration"
+msgstr "Gourmet Reviews — Администрирование"
+
+#: reviews/admin.py:59
+msgid "Gourmet Reviews Admin"
+msgstr "Администрирование Gourmet Reviews"
+
+#: reviews/admin.py:60
+msgid "Site management"
+msgstr "Управление сайтом"
+
+#: reviews/forms.py:32
+msgid "Email"
+msgstr "Эл. почта"
+
+#: reviews/models.py:17
+msgid "category name"
+msgstr "название категории"
+
+#: reviews/models.py:20
+msgid "icon"
+msgstr "значок"
+
+#: reviews/models.py:23
+msgid "An emoji shown next to the category, e.g. 🍣"
+msgstr "Эмодзи рядом с категорией, например 🍣"
+
+#: reviews/models.py:27 reviews/models.py:47
+msgid "category"
+msgstr "категория"
+
+#: reviews/models.py:28
+msgid "categories"
+msgstr "категории"
+
+#: reviews/models.py:39
+msgid "¥ (budget)"
+msgstr "¥ (бюджетно)"
+
+#: reviews/models.py:40
+msgid "¥¥ (moderate)"
+msgstr "¥¥ (умеренно)"
+
+#: reviews/models.py:41
+msgid "¥¥¥ (expensive)"
+msgstr "¥¥¥ (дорого)"
+
+#: reviews/models.py:42
+msgid "¥¥¥¥ (luxury)"
+msgstr "¥¥¥¥ (премиум)"
+
+#: reviews/models.py:44
+msgid "restaurant name"
+msgstr "название ресторана"
+
+#: reviews/models.py:53
+msgid "description"
+msgstr "описание"
+
+#: reviews/models.py:54
+msgid "address"
+msgstr "адрес"
+
+#: reviews/models.py:55
+msgid "phone"
+msgstr "телефон"
+
+#: reviews/models.py:57
+msgid "price range"
+msgstr "ценовой диапазон"
+
+#: reviews/models.py:65
+msgid "latitude"
+msgstr "широта"
+
+#: reviews/models.py:66
+msgid "longitude"
+msgstr "долгота"
+
+#: reviews/models.py:69
+msgid "main photo"
+msgstr "главное фото"
+
+#: reviews/models.py:74
+msgid "registered by"
+msgstr "добавил"
+
+#: reviews/models.py:84 reviews/models.py:111 reviews/models.py:135
+msgid "restaurant"
+msgstr "ресторан"
+
+#: reviews/models.py:113 reviews/models.py:151
+msgid "photo"
+msgstr "фото"
+
+#: reviews/models.py:114
+msgid "caption"
+msgstr "подпись"
+
+#: reviews/models.py:117
+msgid "restaurant photo"
+msgstr "фото ресторана"
+
+#: reviews/models.py:118
+msgid "restaurant photos"
+msgstr "фото ресторана"
+
+#: reviews/models.py:141
+msgid "author"
+msgstr "автор"
+
+#: reviews/models.py:144
+msgid "rating"
+msgstr "оценка"
+
+#: reviews/models.py:146
+msgid "1 (poor) to 5 (excellent)"
+msgstr "от 1 (плохо) до 5 (отлично)"
+
+#: reviews/models.py:148
+msgid "title"
+msgstr "заголовок"
+
+#: reviews/models.py:149
+msgid "comment"
+msgstr "комментарий"
+
+#: reviews/models.py:157
+msgid "review"
+msgstr "отзыв"
+
+#: reviews/models.py:158 templates/reviews/restaurant_detail.html:42
+#: templates/reviews/restaurant_list.html:73
+msgid "reviews"
+msgstr "отзывы"
+
+#: reviews/views.py:83
+msgid "Restaurant registered successfully."
+msgstr "Ресторан успешно добавлен."
+
+#: reviews/views.py:99
+msgid "You can only edit restaurants you added."
+msgstr "Вы можете редактировать только добавленные вами рестораны."
+
+#: reviews/views.py:106
+msgid "Restaurant updated."
+msgstr "Ресторан обновлён."
+
+#: reviews/views.py:122
+msgid "You can only delete restaurants you added."
+msgstr "Вы можете удалять только добавленные вами рестораны."
+
+#: reviews/views.py:127
+msgid "Restaurant deleted."
+msgstr "Ресторан удалён."
+
+#: reviews/views.py:151
+msgid "Your review has been saved."
+msgstr "Ваш отзыв сохранён."
+
+#: reviews/views.py:167
+msgid "You can only delete your own review."
+msgstr "Вы можете удалить только свой отзыв."
+
+#: reviews/views.py:173
+msgid "Review deleted."
+msgstr "Отзыв удалён."
+
+#: reviews/views.py:187
+msgid "Welcome! Your account has been created."
+msgstr "Добро пожаловать! Ваш аккаунт создан."
+
+#: templates/base.html:7 templates/base.html:17 templates/base.html:116
+#: templates/reviews/restaurant_detail.html:4
+msgid "Gourmet Reviews"
+msgstr "Gourmet Reviews"
+
+#: templates/base.html:28
+msgid "Search by name, area, keyword…"
+msgstr "Поиск по названию, району, ключевому слову…"
+
+#: templates/base.html:38 templates/reviews/restaurant_form.html:4
+msgid "Add restaurant"
+msgstr "Добавить ресторан"
+
+#: templates/base.html:75
+msgid "Admin panel"
+msgstr "Панель администратора"
+
+#: templates/base.html:82
+msgid "Log out"
+msgstr "Выйти"
+
+#: templates/base.html:89 templates/registration/login.html:4
+#: templates/registration/login.html:11 templates/registration/login.html:28
+#: templates/registration/signup.html:27
+msgid "Log in"
+msgstr "Войти"
+
+#: templates/base.html:91 templates/registration/login.html:32
+#: templates/registration/signup.html:4 templates/registration/signup.html:23
+msgid "Sign up"
+msgstr "Регистрация"
+
+#: templates/base.html:116
+msgid "Co-work project"
+msgstr "Co-work проект"
+
+#: templates/base.html:117
+msgid "Multilingual restaurant review site"
+msgstr "Многоязычный сайт отзывов о ресторанах"
+
+#: templates/registration/login.html:14
+msgid "Your username and password didn't match. Please try again."
+msgstr "Имя пользователя или пароль неверны. Попробуйте снова."
+
+#: templates/registration/login.html:20
+msgid "Username"
+msgstr "Имя пользователя"
+
+#: templates/registration/login.html:24
+msgid "Password"
+msgstr "Пароль"
+
+#: templates/registration/login.html:32
+msgid "No account?"
+msgstr "Нет аккаунта?"
+
+#: templates/registration/signup.html:11
+msgid "Create an account"
+msgstr "Создать аккаунт"
+
+#: templates/registration/signup.html:27
+msgid "Already have an account?"
+msgstr "Уже есть аккаунт?"
+
+#: templates/reviews/restaurant_confirm_delete.html:4
+msgid "Delete restaurant"
+msgstr "Удалить ресторан"
+
+#: templates/reviews/restaurant_confirm_delete.html:12
+msgid "Delete this restaurant?"
+msgstr "Удалить этот ресторан?"
+
+#: templates/reviews/restaurant_confirm_delete.html:14
+#, python-format
+msgid "\"%(name)s\" and all of its reviews will be permanently removed."
+msgstr "«%(name)s» и все его отзывы будут безвозвратно удалены."
+
+#: templates/reviews/restaurant_confirm_delete.html:18
+#: templates/reviews/restaurant_form.html:58
+#: templates/reviews/review_confirm_delete.html:16
+#: templates/reviews/review_form.html:29
+msgid "Cancel"
+msgstr "Отмена"
+
+#: templates/reviews/restaurant_confirm_delete.html:19
+#: templates/reviews/restaurant_detail.html:62
+#: templates/reviews/restaurant_detail.html:117
+#: templates/reviews/review_confirm_delete.html:17
+msgid "Delete"
+msgstr "Удалить"
+
+#: templates/reviews/restaurant_detail.html:13
+msgid "Restaurants"
+msgstr "Рестораны"
+
+#: templates/reviews/restaurant_detail.html:44
+msgid "No reviews yet"
+msgstr "Пока нет отзывов"
+
+#: templates/reviews/restaurant_detail.html:60
+#: templates/reviews/restaurant_detail.html:116
+msgid "Edit"
+msgstr "Редактировать"
+
+#: templates/reviews/restaurant_detail.html:70
+msgid "Photos"
+msgstr "Фотографии"
+
+#: templates/reviews/restaurant_detail.html:82
+msgid "Reviews"
+msgstr "Отзывы"
+
+#: templates/reviews/restaurant_detail.html:85
+#: templates/reviews/review_form.html:10
+msgid "Edit your review"
+msgstr "Редактировать отзыв"
+
+#: templates/reviews/restaurant_detail.html:86
+#: templates/reviews/review_form.html:4 templates/reviews/review_form.html:10
+msgid "Write a review"
+msgstr "Написать отзыв"
+
+#: templates/reviews/restaurant_detail.html:90
+msgid "Log in to review"
+msgstr "Войдите, чтобы оставить отзыв"
+
+#: templates/reviews/restaurant_detail.html:102
+msgid "Owner"
+msgstr "Владелец"
+
+#: templates/reviews/restaurant_detail.html:124
+msgid "No reviews yet. Be the first to write one!"
+msgstr "Пока нет отзывов. Будьте первым!"
+
+#: templates/reviews/restaurant_detail.html:131
+msgid "Location"
+msgstr "Расположение"
+
+#: templates/reviews/restaurant_form.html:4
+#: templates/reviews/restaurant_form.html:15
+msgid "Edit restaurant"
+msgstr "Редактировать ресторан"
+
+#: templates/reviews/restaurant_form.html:14
+msgid "Add a restaurant"
+msgstr "Добавить ресторан"
+
+#: templates/reviews/restaurant_form.html:41
+msgid "Location on map"
+msgstr "Расположение на карте"
+
+#: templates/reviews/restaurant_form.html:42
+msgid "Click on the map to set the restaurant's location."
+msgstr "Нажмите на карту, чтобы указать расположение ресторана."
+
+#: templates/reviews/restaurant_form.html:60
+msgid "Save"
+msgstr "Сохранить"
+
+#: templates/reviews/restaurant_list.html:6
+msgid "Find great restaurants"
+msgstr "Найдите отличные рестораны"
+
+#: templates/reviews/restaurant_list.html:7
+msgid ""
+"Read and share reviews in your language — Japanese, Uzbek, Russian, English."
+msgstr ""
+"Читайте и оставляйте отзывы на своём языке — японский, узбекский, русский, "
+"английский."
+
+#: templates/reviews/restaurant_list.html:14
+msgid "All"
+msgstr "Все"
+
+#: templates/reviews/restaurant_list.html:27
+#, python-format
+msgid "%(counter)s result for \"%(query)s\""
+msgid_plural "%(counter)s results for \"%(query)s\""
+msgstr[0] "%(counter)s результат по запросу «%(query)s»"
+msgstr[1] "%(counter)s результата по запросу «%(query)s»"
+msgstr[2] "%(counter)s результатов по запросу «%(query)s»"
+msgstr[3] "%(counter)s результата по запросу «%(query)s»"
+
+#: templates/reviews/restaurant_list.html:29
+#, python-format
+msgid "%(counter)s restaurant"
+msgid_plural "%(counter)s restaurants"
+msgstr[0] "%(counter)s ресторан"
+msgstr[1] "%(counter)s ресторана"
+msgstr[2] "%(counter)s ресторанов"
+msgstr[3] "%(counter)s ресторана"
+
+#: templates/reviews/restaurant_list.html:35
+msgid "Sort by"
+msgstr "Сортировать"
+
+#: templates/reviews/restaurant_list.html:37
+msgid "Newest"
+msgstr "Сначала новые"
+
+#: templates/reviews/restaurant_list.html:38
+msgid "Highest rated"
+msgstr "С высшим рейтингом"
+
+#: templates/reviews/restaurant_list.html:39
+msgid "Most reviewed"
+msgstr "Больше всего отзывов"
+
+#: templates/reviews/restaurant_list.html:84
+msgid "No restaurants found."
+msgstr "Рестораны не найдены."
+
+#: templates/reviews/restaurant_list.html:87
+msgid "Be the first to add one"
+msgstr "Добавьте первым"
+
+#: templates/reviews/review_confirm_delete.html:4
+msgid "Delete review"
+msgstr "Удалить отзыв"
+
+#: templates/reviews/review_confirm_delete.html:12
+msgid "Delete this review?"
+msgstr "Удалить этот отзыв?"
+
+#: templates/reviews/review_form.html:30
+msgid "Submit review"
+msgstr "Отправить отзыв"

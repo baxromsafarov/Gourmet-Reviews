@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Delete restaurant" %}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-6">
+    <div class="card shadow-sm border-danger">
+      <div class="card-body text-center">
+        <i class="bi bi-exclamation-triangle text-danger display-4"></i>
+        <h1 class="h4 mt-3">{% trans "Delete this restaurant?" %}</h1>
+        <p class="text-muted">
+          {% blocktrans with name=restaurant.name %}"{{ name }}" and all of its reviews will be permanently removed.{% endblocktrans %}
+        </p>
+        <form method="post" class="d-inline">
+          {% csrf_token %}
+          <a href="{{ restaurant.get_absolute_url }}" class="btn btn-outline-secondary">{% trans "Cancel" %}</a>
+          <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> {% trans "Delete" %}</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
